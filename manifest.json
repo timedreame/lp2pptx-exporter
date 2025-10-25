@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "LP→PPTX Exporter",
+  "version": "1.0.0",
+  "description": "表示中のLPを解析し、所定フォーマットのPPTXを生成してダウンロードします。",
+  "action": {
+    "default_title": "LP → PPTX を作成",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab", "scripting", "downloads", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {},
+  "background": { "service_worker": "service_worker.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [{
+    "resources": ["pptxgen.bundle.js", "assets/*"],
+    "matches": ["<all_urls>"]
+  }]
+}
